@@ -5,6 +5,7 @@ import helmet from 'helmet'
 import dotenv from 'dotenv'
 import authRoutes from './routes/auth.js'
 import projectRoutes from './routes/projects.js'
+import messageRoutes from './routes/messages.js'
 
 dotenv.config()
 const app = express()
@@ -27,6 +28,7 @@ app.get('/', (req, res) => res.json({ message: 'Portfolio API running' }))
 // Routes
 app.use('/api/auth', authRoutes)
 app.use('/api/projects', projectRoutes)
+app.use('/api/messages', messageRoutes)
 
 // 404 handler
 app.use((req, res) => {
