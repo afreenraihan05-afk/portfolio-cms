@@ -12,6 +12,9 @@ type Project = {
   published: boolean
 }
 
+const inputClass =
+  'rounded-lg border border-slate-300 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-400'
+
 export default function AdminDashboard() {
   const navigate = useNavigate()
   const [projects, setProjects] = useState<Project[]>([])
@@ -21,6 +24,7 @@ export default function AdminDashboard() {
   const [liveUrl, setLiveUrl] = useState('')
   const [githubUrl, setGithubUrl] = useState('')
   const [published, setPublished] = useState(true)
+  const [error, setError] = useState('')
 
   const token = localStorage.getItem('token')
 
@@ -44,20 +48,25 @@ export default function AdminDashboard() {
 
   async function addProject(e: React.FormEvent) {
     e.preventDefault()
-    await api.post('/api/projects', {
-      title,
-      description,
-      techStack: tech.split(',').map((t) => t.trim()).filter(Boolean),
-      liveUrl,
-      githubUrl,
-      published,
-    })
-    setTitle('')
-    setDescription('')
-    setTech('')
-    setLiveUrl('')
-    setGithubUrl('')
-    load()
+    setError('')
+    try {
+      await api.post('/api/projects', {
+        title,
+        description,
+        techStack: tech.split(',').map((t) => t.trim()).filter(Boolean),
+        liveUrl,
+        githubUrl,
+        published,
+      })
+      setTitle('')
+      setDescription('')
+      setTech('')
+      setLiveUrl('')
+      setGithubUrl('')
+      load()
+    } catch {
+      setError('Project add nahi ho saka. Fields check karein.')
+    }
   }
 
   async function togglePublish(p: Project) {
@@ -71,47 +80,94 @@ export default function AdminDashboard() {
     load()
   }
 
+  const publishedCount = projects.filter((p) => p.published).length
+
   return (
-    <section className="max-w-4xl mx-auto px-6 py-10">
-      <div className="flex justify-between items-center mb-6">
-        <h2 className="text-3xl font-bold">Admin Dashboard</h2>
-        <button onClick={logout} className="border rounded px-4 py-2">Logout</button>
-      </div>
-
-      <p className="mb-6 text-gray-600">Total projects: {projects.length}</p>
-
-      <form onSubmit={addProject} className="border rounded-lg p-5 flex flex-col gap-3 mb-10">
-        <h3 className="text-xl font-semibold">Add Project</h3>
-        <input className="border rounded px-3 py-2" placeholder="Title" value={title} onChange={(e) => setTitle(e.target.value)} required />
-        <textarea className="border rounded px-3 py-2" placeholder="Description" value={description} onChange={(e) => setDescription(e.target.value)} required />
-        <input className="border rounded px-3 py-2" placeholder="Tech stack (comma separated: React, Node)" value={tech} onChange={(e) => setTech(e.target.value)} />
-        <input className="border rounded px-3 py-2" placeholder="Live URL" value={liveUrl} onChange={(e) => setLiveUrl(e.target.value)} />
-        <input className="border rounded px-3 py-2" placeholder="GitHub URL" value={githubUrl} onChange={(e) => setGithubUrl(e.target.value)} />
-        <label className="flex items-center gap-2">
-          <input type="checkbox" checked={published} onChange={(e) => setPublished(e.target.checked)} />
-          Published
-        </label>
-        <button className="bg-blue-600 text-white rounded px-4 py-2 w-fit">Add Project</button>
-      </form>
-
-      <div className="flex flex-col gap-3">
-        {projects.map((p) => (
-          <div key={p._id} className="border rounded-lg p-4 flex justify-between items-center">
-            <div>
-              <p className="font-semibold">{p.title}</p>
-              <p className="text-sm text-gray-500">{p.published ? 'Published' : 'Draft'}</p>
-            </div>
-            <div className="flex gap-3">
-              <button onClick={() => togglePublish(p)} className="border rounded px-3 py-1">
-                {p.published ? 'Unpublish' : 'Publish'}
-              </button>
-              <button onClick={() => remove(p._id)} className="border border-red-500 text-red-600 rounded px-3 py-1">
-                Delete
-              </button>
-            </div>
+    <div className="bg-slate-50 min-h-screen">
+      {/* Header */}
+      <div className="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white">
+        <div className="max-w-5xl mx-auto px-6 py-10 flex justify-between items-center">
+          <div>
+            <h2 className="text-3xl font-extrabold bg-gradient-to-r from-cyan-400 to-fuchsia-400 bg-clip-text text-transparent">
+              Admin Dashboard
+            </h2>
+            <p className="text-slate-300 mt-1">Apna portfolio content yahan manage karein</p>
           </div>
-        ))}
+          <button onClick={logout} className="px-5 py-2 rounded-lg border border-white/40 hover:bg-white/10 transition">
+            Logout
+          </button>
+        </div>
       </div>
-    </section>
+
+      <div className="max-w-5xl mx-auto px-6 py-10">
+        {/* Stats */}
+        <div className="grid gap-4 sm:grid-cols-3">
+          <div className="bg-white rounded-xl shadow-md p-5 border-t-4 border-cyan-400">
+            <p className="text-sm text-slate-500">Total Projects</p>
+            <p className="text-3xl font-bold">{projects.length}</p>
+          </div>
+          <div className="bg-white rounded-xl shadow-md p-5 border-t-4 border-emerald-400">
+            <p className="text-sm text-slate-500">Published</p>
+            <p className="text-3xl font-bold">{publishedCount}</p>
+          </div>
+          <div className="bg-white rounded-xl shadow-md p-5 border-t-4 border-fuchsia-400">
+            <p className="text-sm text-slate-500">Drafts</p>
+            <p className="text-3xl font-bold">{projects.length - publishedCount}</p>
+          </div>
+        </div>
+
+        {/* Add form */}
+        <form onSubmit={addProject} className="mt-8 bg-white rounded-xl shadow-md p-6 flex flex-col gap-3">
+          <h3 className="text-xl font-semibold">
+            Add <span className="text-indigo-600">Project</span>
+          </h3>
+          <input className={inputClass} placeholder="Title" value={title} onChange={(e) => setTitle(e.target.value)} required />
+          <textarea className={inputClass} placeholder="Description" rows={3} value={description} onChange={(e) => setDescription(e.target.value)} required />
+          <input className={inputClass} placeholder="Tech stack (comma separated: React, Node)" value={tech} onChange={(e) => setTech(e.target.value)} />
+          <div className="grid gap-3 md:grid-cols-2">
+            <input className={inputClass} placeholder="Live URL" value={liveUrl} onChange={(e) => setLiveUrl(e.target.value)} />
+            <input className={inputClass} placeholder="GitHub URL" value={githubUrl} onChange={(e) => setGithubUrl(e.target.value)} />
+          </div>
+          <label className="flex items-center gap-2 text-slate-700">
+            <input type="checkbox" checked={published} onChange={(e) => setPublished(e.target.checked)} />
+            Published
+          </label>
+          {error && <p className="text-sm text-red-600">{error}</p>}
+          <button className="w-fit px-6 py-2.5 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold shadow hover:scale-105 transition">
+            Add Project
+          </button>
+        </form>
+
+        {/* List */}
+        <h3 className="mt-10 mb-4 text-xl font-semibold">
+          All <span className="text-indigo-600">Projects</span>
+        </h3>
+        <div className="flex flex-col gap-3">
+          {projects.length === 0 && <p className="text-slate-500">Abhi koi project nahi.</p>}
+          {projects.map((p) => (
+            <div key={p._id} className="bg-white rounded-xl shadow-md p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <p className="font-semibold">{p.title}</p>
+                <span
+                  className={`inline-block mt-1 text-xs font-semibold px-3 py-1 rounded-full ${
+                    p.published ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'
+                  }`}
+                >
+                  {p.published ? 'Published' : 'Draft'}
+                </span>
+              </div>
+              <div className="flex gap-3">
+                <button onClick={() => togglePublish(p)} className="px-4 py-2 rounded-lg border border-indigo-300 text-indigo-700 text-sm hover:bg-indigo-50 transition">
+                  {p.published ? 'Unpublish' : 'Publish'}
+                </button>
+                <button onClick={() => remove(p._id)} className="px-4 py-2 rounded-lg border border-red-300 text-red-600 text-sm hover:bg-red-50 transition">
+                  Delete
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
   )
 }
