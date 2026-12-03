@@ -23,30 +23,50 @@ export default function Projects() {
       .finally(() => setLoading(false))
   }, [])
 
-  if (loading) return <p className="p-8 text-center">Loading...</p>
-  if (error) return <p className="p-8 text-center text-red-600">{error}</p>
-  if (projects.length === 0) return <p className="p-8 text-center">Abhi koi project nahi.</p>
-
   return (
-    <section className="max-w-5xl mx-auto px-6 py-12">
-      <h2 className="text-3xl font-bold mb-8">Projects</h2>
-      <div className="grid gap-6 md:grid-cols-2">
-        {projects.map((p) => (
-          <article key={p._id} className="border rounded-lg p-5">
-            <h3 className="text-xl font-semibold">{p.title}</h3>
-            <p className="mt-2 text-gray-600">{p.description}</p>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {p.techStack?.map((t) => (
-                <span key={t} className="text-xs bg-gray-100 px-2 py-1 rounded">{t}</span>
-              ))}
-            </div>
-            <div className="mt-4 flex gap-4 text-blue-600">
-              {p.liveUrl && <a href={p.liveUrl} target="_blank" rel="noreferrer">Live</a>}
-              {p.githubUrl && <a href={p.githubUrl} target="_blank" rel="noreferrer">GitHub</a>}
-            </div>
-          </article>
-        ))}
-      </div>
-    </section>
+    <div className="bg-slate-50 min-h-screen">
+      <section className="max-w-5xl mx-auto px-6 py-12">
+        <h2 className="text-3xl font-bold">
+          My <span className="text-indigo-600">Projects</span>
+        </h2>
+
+        {loading && <p className="mt-6 text-slate-500">Loading...</p>}
+        {error && <p className="mt-6 text-red-600">{error}</p>}
+        {!loading && !error && projects.length === 0 && (
+          <p className="mt-6 text-slate-500">Abhi koi project nahi.</p>
+        )}
+
+        <div className="mt-8 grid gap-6 md:grid-cols-2">
+          {projects.map((p) => (
+            <article key={p._id} className="bg-white rounded-xl shadow-md overflow-hidden hover:-translate-y-1 hover:shadow-xl transition">
+              <div className="h-2 bg-gradient-to-r from-cyan-400 via-indigo-500 to-fuchsia-500" />
+              <div className="p-6">
+                <h3 className="text-xl font-semibold">{p.title}</h3>
+                <p className="mt-2 text-slate-600">{p.description}</p>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {p.techStack?.map((t) => (
+                    <span key={t} className="text-xs font-semibold bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full">
+                      {t}
+                    </span>
+                  ))}
+                </div>
+                <div className="mt-5 flex gap-3">
+                  {p.liveUrl && (
+                    <a href={p.liveUrl} target="_blank" rel="noreferrer" className="px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm hover:bg-indigo-700 transition">
+                      Live Demo
+                    </a>
+                  )}
+                  {p.githubUrl && (
+                    <a href={p.githubUrl} target="_blank" rel="noreferrer" className="px-4 py-2 rounded-lg border border-slate-300 text-sm hover:bg-slate-100 transition">
+                      GitHub
+                    </a>
+                  )}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    </div>
   )
 }

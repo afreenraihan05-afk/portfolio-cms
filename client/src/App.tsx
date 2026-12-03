@@ -1,17 +1,26 @@
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom'
 import Home from './pages/Home'
 import Projects from './pages/Projects'
+import AdminLogin from './pages/AdminLogin'
+import AdminDashboard from './pages/AdminDashboard'
 
 export default function App() {
   return (
     <BrowserRouter>
-      <nav className="flex gap-6 px-6 py-4 border-b">
-        <Link to="/" className="font-bold">Portfolio</Link>
-        <Link to="/projects">Projects</Link>
+      <nav className="sticky top-0 z-10 flex items-center justify-between px-6 py-4 bg-slate-900/95 backdrop-blur text-white">
+        <Link to="/" className="text-xl font-bold">
+          <span className="text-cyan-400">A</span>freen<span className="text-cyan-400">.</span>
+        </Link>
+        <div className="flex gap-6 text-sm">
+          <Link to="/" className="hover:text-cyan-400 transition">Home</Link>
+          <Link to="/projects" className="hover:text-cyan-400 transition">Projects</Link>
+        </div>
       </nav>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/projects" element={<Projects />} />
+        <Route path="/admin/login" element={<AdminLogin />} />
+        <Route path="/admin" element={<AdminDashboard />} />
         <Route path="*" element={<p className="p-8 text-center">404 - Page not found</p>} />
       </Routes>
     </BrowserRouter>
