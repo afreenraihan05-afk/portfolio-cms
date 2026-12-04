@@ -10,40 +10,47 @@ import messageRoutes from './routes/messages.js'
 dotenv.config()
 const app = express()
 
+// Vercel proxy ke peeche hai, rate limit ke liye zaroori
+app.set('trust proxy', 1)
+
 app.use(helmet())
-
-app.use(
-  cors({
-    origin: process.env.CLIENT_URL || true,
-  })
-)
-
+app.use(cors({ origin: process.env.CLIENT_URL || true }))
 app.use(express.json())
 
-app.get('/', (req, res) => res.json({ message: 'Portfolio API running' }))
+// Serverless: DB connection cache karo, har request par dobara na jodo
+let connection = null
+async function connectDB() {
+  if (mongoose.connection.readyState === 1) return
+  if (!connection) connection = mongoose.connect(process.env.MONGO_URI)
+  await connection
+}
 
+app.use(async (req, res, next) => {
+  try {
+    await connectDB()
+    next()
+  } catch (err) {
+    console.error('DB error:', err.message)
+    res.status(500).json({ error: 'Database connection failed' })
+  }
+})
+
+app.get('/', (req, res) => res.json({ message: 'Portfolio API running' }))
 app.use('/api/auth', authRoutes)
 app.use('/api/projects', projectRoutes)
 app.use('/api/messages', messageRoutes)
 
-app.use((req, res) => {
-  res.status(404).json({ error: 'Route not found' })
-})
+app.use((req, res) => res.status(404).json({ error: 'Route not found' }))
 
 app.use((err, req, res, next) => {
   console.error('Error:', err.message)
   res.status(500).json({ error: 'Server error' })
 })
 
-process.on('unhandledRejection', (err) => {
-  console.error('Unhandled rejection:', err?.message || err)
-})
+// Local development me server chalao (Vercel par nahi)
+if (!process.env.VERCEL) {
+  const port = process.env.PORT || 5000
+  app.listen(port, () => console.log('Server running on port ' + port))
+}
 
-mongoose
-  .connect(process.env.MONGO_URI)
-  .then(() => {
-    console.log('MongoDB connected')
-    const port = process.env.PORT || 5000
-    app.listen(port, () => console.log('Server running on port ' + port))
-  })
-  .catch((err) => console.error('DB error:', err.message))
+export default app
