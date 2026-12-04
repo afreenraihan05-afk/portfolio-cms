@@ -2,12 +2,11 @@ import express from 'express'
 import mongoose from 'mongoose'
 import cors from 'cors'
 import helmet from 'helmet'
-import dotenv from 'dotenv'
 import authRoutes from './routes/auth.js'
 import projectRoutes from './routes/projects.js'
 import messageRoutes from './routes/messages.js'
 
-dotenv.config()
+try { process.loadEnvFile() } catch {}
 const app = express()
 
 // Vercel proxy ke peeche hai, rate limit ke liye zaroori
