@@ -34,7 +34,7 @@ export default function Home() {
           <div className="flex-1 text-center md:text-left">
             <p className="text-cyan-400 font-medium tracking-wide">Hello, I'm</p>
             <h1 className="mt-2 text-5xl md:text-6xl font-extrabold bg-gradient-to-r from-cyan-400 to-fuchsia-400 bg-clip-text text-transparent">
-              Afreen Raihan
+              Sughra Afreen 
             </h1>
             <h2 className="mt-3 text-2xl font-semibold">Full Stack Developer</h2>
             <p className="mt-4 text-slate-300 max-w-md">
@@ -51,7 +51,7 @@ export default function Home() {
           </div>
           {/* Photo ki jagah initials; apni photo public/photo.jpg me rakh kar img lagayein */}
           <div className="w-48 h-48 md:w-60 md:h-60 rounded-3xl bg-gradient-to-br from-cyan-400 to-fuchsia-500 flex items-center justify-center text-6xl font-bold shadow-2xl rotate-3">
-            AR
+            SA
           </div>
         </div>
       </section>
