@@ -20,7 +20,14 @@ app.use(express.json())
 let connection = null
 async function connectDB() {
   if (mongoose.connection.readyState === 1) return
-  if (!connection) connection = mongoose.connect(process.env.MONGO_URI)
+  if (!connection) {
+    connection = mongoose
+      .connect(process.env.MONGO_URI, { serverSelectionTimeoutMS: 8000 })
+      .catch((err) => {
+        connection = null // agli request par dobara koshish ho
+        throw err
+      })
+  }
   await connection
 }
 
