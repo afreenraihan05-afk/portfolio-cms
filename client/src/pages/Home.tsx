@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import api from '../services/api'
 
@@ -62,8 +62,7 @@ export default function Home() {
           <span className="text-indigo-600">02.</span> About Me
         </h3>
         <p className="mt-3 text-slate-600 max-w-2xl">
-          Yahan apni short introduction, education aur experience likhein. Ye text baad me admin
-          panel se aayega.
+          I am Sughra Afreen, a Full Stack Development Intern at IT-Simplera Solutions. I build responsive web applications with React, Node.js and MongoDB, and I enjoy learning new technologies and turning ideas into working products.
         </p>
       </section>
 

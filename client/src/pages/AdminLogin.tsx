@@ -1,4 +1,4 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import api from '../services/api'
 
@@ -18,7 +18,7 @@ export default function AdminLogin() {
       localStorage.setItem('token', res.data.token)
       navigate('/admin')
     } catch {
-      setError('Email ya password galat hai.')
+      setError('Incorrect email or password.')
     } finally {
       setLoading(false)
     }
@@ -31,7 +31,7 @@ export default function AdminLogin() {
           AR
         </div>
         <h2 className="mt-4 text-2xl font-bold text-center">Admin Login</h2>
-        <p className="mt-1 text-sm text-slate-300 text-center">Sirf owner ke liye</p>
+        <p className="mt-1 text-sm text-slate-300 text-center">For the owner only</p>
 
         <form onSubmit={handleSubmit} className="mt-6 flex flex-col gap-4">
           <input

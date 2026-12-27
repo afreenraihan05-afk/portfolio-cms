@@ -5,6 +5,9 @@ import helmet from 'helmet'
 import authRoutes from './routes/auth.js'
 import projectRoutes from './routes/projects.js'
 import messageRoutes from './routes/messages.js'
+import crud from './routes/crud.js'
+import Skill from './models/Skill.js'
+import Experience from './models/Experience.js'
 
 try { process.loadEnvFile() } catch {}
 const app = express()
@@ -45,6 +48,8 @@ app.get('/', (req, res) => res.json({ message: 'Portfolio API running' }))
 app.use('/api/auth', authRoutes)
 app.use('/api/projects', projectRoutes)
 app.use('/api/messages', messageRoutes)
+app.use('/api/skills', crud(Skill))
+app.use('/api/experience', crud(Experience))
 
 app.use((req, res) => res.status(404).json({ error: 'Route not found' }))
 

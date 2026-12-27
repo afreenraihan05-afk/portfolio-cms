@@ -1,3 +1,6 @@
+import About from './pages/About'
+import ProjectDetail from './pages/ProjectDetail'
+import NotFound from './pages/NotFound'
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom'
 import Home from './pages/Home'
 import Projects from './pages/Projects'
@@ -15,6 +18,7 @@ export default function App() {
         <div className="flex gap-6 text-sm">
           <Link to="/" className="hover:text-cyan-400 transition">Home</Link>
           <Link to="/projects" className="hover:text-cyan-400 transition">Projects</Link>
+          <Link to="/about" className="hover:text-cyan-400 transition">About</Link>
           <Link to="/contact" className="hover:text-cyan-400 transition">Contact</Link>
         </div>
       </nav>
@@ -24,7 +28,9 @@ export default function App() {
         <Route path="/contact" element={<Contact />} />
         <Route path="/admin/login" element={<AdminLogin />} />
         <Route path="/admin" element={<AdminDashboard />} />
-        <Route path="*" element={<p className="p-8 text-center">404 - Page not found</p>} />
+        <Route path="/about" element={<About />} />
+        <Route path="/projects/:id" element={<ProjectDetail />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
   )

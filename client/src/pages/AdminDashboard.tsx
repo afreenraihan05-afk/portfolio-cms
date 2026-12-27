@@ -1,6 +1,8 @@
+﻿import ContentManager from '../components/ContentManager'
 import { useEffect, useState } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
 import api from '../services/api'
+
 
 type Project = {
   _id: string
@@ -65,7 +67,7 @@ export default function AdminDashboard() {
       setGithubUrl('')
       load()
     } catch {
-      setError('Project add nahi ho saka. Fields check karein.')
+      setError('Could not add the project. Check the fields.')
     }
   }
 
@@ -91,7 +93,7 @@ export default function AdminDashboard() {
             <h2 className="text-3xl font-extrabold bg-gradient-to-r from-cyan-400 to-fuchsia-400 bg-clip-text text-transparent">
               Admin Dashboard
             </h2>
-            <p className="text-slate-300 mt-1">Apna portfolio content yahan manage karein</p>
+            <p className="text-slate-300 mt-1">Manage your portfolio content here</p>
           </div>
           <button onClick={logout} className="px-5 py-2 rounded-lg border border-white/40 hover:bg-white/10 transition">
             Logout
@@ -143,7 +145,7 @@ export default function AdminDashboard() {
           All <span className="text-indigo-600">Projects</span>
         </h3>
         <div className="flex flex-col gap-3">
-          {projects.length === 0 && <p className="text-slate-500">Abhi koi project nahi.</p>}
+          {projects.length === 0 && <p className="text-slate-500">No projects yet.</p>}
           {projects.map((p) => (
             <div key={p._id} className="bg-white rounded-xl shadow-md p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
@@ -167,6 +169,18 @@ export default function AdminDashboard() {
             </div>
           ))}
         </div>
+        <ContentManager heading="Skills" url="/api/skills" fields={[
+          { name: 'name', label: 'Skill name' },
+          { name: 'category', label: 'Category', options: ['Frontend', 'Backend', 'Database', 'Tools'] },
+        ]} />
+        <ContentManager heading="Experience & Education" url="/api/experience" fields={[
+          { name: 'type', label: 'Type', options: ['experience', 'education'] },
+          { name: 'title', label: 'Title / Degree' },
+          { name: 'organization', label: 'Company / Institute' },
+          { name: 'startDate', label: 'Start date', type: 'date' },
+          { name: 'endDate', label: 'End date (leave empty if ongoing)', type: 'date', optional: true },
+          { name: 'description', label: 'Description', optional: true },
+        ]} />
       </div>
     </div>
   )

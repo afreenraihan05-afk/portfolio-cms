@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import api from '../services/api'
 
@@ -17,9 +18,9 @@ export default function Projects() {
 
   useEffect(() => {
     api
-      .get('/api/projects')
+      .get('/projects')
       .then((res) => setProjects(res.data))
-      .catch(() => setError('Projects load nahi ho sakay.'))
+      .catch(() => setError('Could not load projects.'))
       .finally(() => setLoading(false))
   }, [])
 
@@ -33,7 +34,7 @@ export default function Projects() {
         {loading && <p className="mt-6 text-slate-500">Loading...</p>}
         {error && <p className="mt-6 text-red-600">{error}</p>}
         {!loading && !error && projects.length === 0 && (
-          <p className="mt-6 text-slate-500">Abhi koi project nahi.</p>
+          <p className="mt-6 text-slate-500">No projects yet.</p>
         )}
 
         <div className="mt-8 grid gap-6 md:grid-cols-2">
@@ -41,7 +42,7 @@ export default function Projects() {
             <article key={p._id} className="bg-white rounded-xl shadow-md overflow-hidden hover:-translate-y-1 hover:shadow-xl transition">
               <div className="h-2 bg-gradient-to-r from-cyan-400 via-indigo-500 to-fuchsia-500" />
               <div className="p-6">
-                <h3 className="text-xl font-semibold">{p.title}</h3>
+                <h3 className="text-xl font-semibold"><Link to={`/projects/${p._id}`} className="hover:text-indigo-600">{p.title}</Link></h3>
                 <p className="mt-2 text-slate-600">{p.description}</p>
                 <div className="mt-4 flex flex-wrap gap-2">
                   {p.techStack?.map((t) => (
