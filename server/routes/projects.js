@@ -1,4 +1,4 @@
-import { Router } from 'express'
+﻿import { Router } from 'express'
 import { z } from 'zod'
 import Project from '../models/Project.js'
 import auth from '../middleware/auth.js'
@@ -16,7 +16,7 @@ const projectSchema = z.object({
   published: z.boolean().optional(),
 })
 
-// PUBLIC: sirf published projects
+// Only published projects come from the API
 router.get('/', async (req, res) => {
   const filter = { published: true }
   if (req.query.category) filter.category = String(req.query.category)

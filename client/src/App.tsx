@@ -1,3 +1,5 @@
+﻿import Seo from './components/Seo'
+import ThemeToggle from './components/ThemeToggle'
 import About from './pages/About'
 import ProjectDetail from './pages/ProjectDetail'
 import NotFound from './pages/NotFound'
@@ -11,6 +13,7 @@ import Contact from './pages/Contact'
 export default function App() {
   return (
     <BrowserRouter>
+      <Seo />
       <nav className="sticky top-0 z-10 flex items-center justify-between px-6 py-4 bg-slate-900/95 backdrop-blur text-white">
         <Link to="/" className="text-xl font-bold">
           <span className="text-cyan-400">A</span>freen<span className="text-cyan-400">.</span>
@@ -20,6 +23,7 @@ export default function App() {
           <Link to="/projects" className="hover:text-cyan-400 transition">Projects</Link>
           <Link to="/about" className="hover:text-cyan-400 transition">About</Link>
           <Link to="/contact" className="hover:text-cyan-400 transition">Contact</Link>
+          <ThemeToggle />
         </div>
       </nav>
       <Routes>

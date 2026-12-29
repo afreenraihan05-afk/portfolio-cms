@@ -1,3 +1,4 @@
+﻿import nodemailer from 'nodemailer'
 import { Router } from 'express'
 import rateLimit from 'express-rate-limit'
 import { z } from 'zod'
@@ -6,7 +7,7 @@ import auth from '../middleware/auth.js'
 
 const router = Router()
 
-// Spam rokne ke liye: 5 messages / 15 minute per IP
+// Spam protection: 5 messages per 15 minutes per IP
 const contactLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 5 })
 
 const messageSchema = z.object({
@@ -22,15 +23,32 @@ router.post('/', contactLimiter, async (req, res) => {
   const parsed = messageSchema.safeParse(req.body)
   if (!parsed.success) return res.status(400).json({ error: 'Invalid input' })
 
-  // Honeypot: bots is hidden field ko bhar dete hain. Chupke se success dikha do, save na karo.
+  // Honeypot: bots fill this hidden field, so report success without saving
   if (parsed.data.website) return res.status(201).json({ message: 'Sent' })
 
   const { name, email, subject, message } = parsed.data
   await Message.create({ name, email, subject, message })
+
+  // Email the owner. The message stays saved even if the email fails
+  try {
+    const mailer = nodemailer.createTransport({
+      service: 'gmail',
+      auth: { user: process.env.EMAIL_USER, pass: process.env.EMAIL_PASS },
+    })
+    await mailer.sendMail({
+      from: process.env.EMAIL_USER,
+      to: process.env.EMAIL_USER,
+      replyTo: email,
+      subject: `Portfolio message: ${subject}`,
+      text: `From: ${name} (${email})\n\n${message}`,
+    })
+  } catch (err) {
+    console.error('Email error:', err.message)
+  }
   res.status(201).json({ message: 'Sent' })
 })
 
-// ADMIN: sab messages
+// ADMIN: list all messages
 router.get('/', auth, async (req, res) => {
   res.json(await Message.find().sort({ createdAt: -1 }))
 })

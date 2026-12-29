@@ -1,4 +1,4 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import api from '../services/api'
 
 const inputClass =
@@ -38,7 +38,7 @@ export default function Contact() {
           <input className={inputClass} name="subject" placeholder="Subject" value={form.subject} onChange={update} required minLength={2} />
           <textarea className={inputClass} name="message" placeholder="Message (at least 10 characters)" rows={5} value={form.message} onChange={update} required minLength={10} />
 
-          {/* Honeypot: hidden from humans, bots fill it in */}
+          {/* Honeypot: bots fill this hidden field, so report success without saving */}
           <input
             name="website"
             value={form.website}

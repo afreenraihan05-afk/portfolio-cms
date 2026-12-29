@@ -45,7 +45,7 @@ export default function AdminDashboard() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  // Token na ho to login page par bhej do
+  // Redirect to login if there is no token
   if (!token) return <Navigate to="/admin/login" />
 
   async function addProject(e: React.FormEvent) {

@@ -27,7 +27,7 @@ export default function ContentManager({ heading, url, fields }: Props) {
   async function add(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     const form = e.currentTarget
-    // Khali fields server ko nahi bhejte
+    // Do not send empty fields to the server
     const data = Object.fromEntries([...new FormData(form)].filter(([, v]) => v !== ''))
     try {
       await api.post(url, data)
