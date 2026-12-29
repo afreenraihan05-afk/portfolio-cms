@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+﻿import { Link } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import api from '../services/api'
 
@@ -15,6 +15,11 @@ export default function Projects() {
   const [projects, setProjects] = useState<Project[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [tech, setTech] = useState('All')
+
+  // Build the filter buttons from the tech stacks of all projects
+  const techs = ['All', ...new Set(projects.flatMap((p) => p.techStack ?? []))]
+  const shown = tech === 'All' ? projects : projects.filter((p) => p.techStack?.includes(tech))
 
   useEffect(() => {
     api
@@ -37,8 +42,20 @@ export default function Projects() {
           <p className="mt-6 text-slate-500">No projects yet.</p>
         )}
 
+        <div className="mt-6 flex flex-wrap gap-2">
+          {techs.map((t) => (
+            <button
+              key={t}
+              onClick={() => setTech(t)}
+              className={`px-3 py-1 rounded-full text-sm ${t === tech ? 'bg-indigo-600 text-white' : 'bg-indigo-100 text-indigo-700'}`}
+            >
+              {t}
+            </button>
+          ))}
+        </div>
+
         <div className="mt-8 grid gap-6 md:grid-cols-2">
-          {projects.map((p) => (
+          {shown.map((p) => (
             <article key={p._id} className="bg-white rounded-xl shadow-md overflow-hidden hover:-translate-y-1 hover:shadow-xl transition">
               <div className="h-2 bg-gradient-to-r from-cyan-400 via-indigo-500 to-fuchsia-500" />
               <div className="p-6">
