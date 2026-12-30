@@ -1,4 +1,5 @@
-﻿import ContentManager from '../components/ContentManager'
+﻿import Inbox from '../components/Inbox'
+import ContentManager from '../components/ContentManager'
 import { useEffect, useState } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
 import api from '../services/api'
@@ -27,6 +28,7 @@ export default function AdminDashboard() {
   const [githubUrl, setGithubUrl] = useState('')
   const [published, setPublished] = useState(true)
   const [error, setError] = useState('')
+  const [editId, setEditId] = useState('')
 
   const token = localStorage.getItem('token')
 
@@ -52,7 +54,7 @@ export default function AdminDashboard() {
     e.preventDefault()
     setError('')
     try {
-      await api.post('/api/projects', {
+      await api[editId ? 'put' : 'post'](editId ? `/api/projects/${editId}` : '/api/projects', {
         title,
         description,
         techStack: tech.split(',').map((t) => t.trim()).filter(Boolean),
@@ -65,10 +67,24 @@ export default function AdminDashboard() {
       setTech('')
       setLiveUrl('')
       setGithubUrl('')
+      setEditId('')
+      setPublished(true)
       load()
     } catch {
       setError('Could not add the project. Check the fields.')
     }
+  }
+
+  // Fill the form with the selected project
+  function startEdit(p: Project) {
+    setEditId(p._id)
+    setTitle(p.title)
+    setDescription(p.description)
+    setTech(p.techStack?.join(', ') ?? '')
+    setLiveUrl(p.liveUrl ?? '')
+    setGithubUrl(p.githubUrl ?? '')
+    setPublished(p.published)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   async function togglePublish(p: Project) {
@@ -118,6 +134,8 @@ export default function AdminDashboard() {
           </div>
         </div>
 
+        <Inbox projects={projects} />
+
         {/* Add form */}
         <form onSubmit={addProject} className="mt-8 bg-white rounded-xl shadow-md p-6 flex flex-col gap-3">
           <h3 className="text-xl font-semibold">
@@ -136,7 +154,7 @@ export default function AdminDashboard() {
           </label>
           {error && <p className="text-sm text-red-600">{error}</p>}
           <button className="w-fit px-6 py-2.5 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold shadow hover:scale-105 transition">
-            Add Project
+            {editId ? 'Save Changes' : 'Add Project'}
           </button>
         </form>
 
@@ -159,6 +177,7 @@ export default function AdminDashboard() {
                 </span>
               </div>
               <div className="flex gap-3">
+                <button onClick={() => startEdit(p)} className="px-4 py-2 rounded-lg border border-slate-300 text-sm">Edit</button>
                 <button onClick={() => togglePublish(p)} className="px-4 py-2 rounded-lg border border-indigo-300 text-indigo-700 text-sm hover:bg-indigo-50 transition">
                   {p.published ? 'Unpublish' : 'Publish'}
                 </button>
