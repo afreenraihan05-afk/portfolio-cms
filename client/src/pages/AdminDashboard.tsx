@@ -1,4 +1,5 @@
-﻿import Inbox from '../components/Inbox'
+﻿import ProjectMedia from '../components/ProjectMedia'
+import Inbox from '../components/Inbox'
 import ContentManager from '../components/ContentManager'
 import { useEffect, useState } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
@@ -188,6 +189,7 @@ export default function AdminDashboard() {
             </div>
           ))}
         </div>
+        <ProjectMedia projects={projects} onSaved={load} />
         <ContentManager heading="Skills" url="/api/skills" fields={[
           { name: 'name', label: 'Skill name' },
           { name: 'category', label: 'Category', options: ['Frontend', 'Backend', 'Database', 'Tools'] },

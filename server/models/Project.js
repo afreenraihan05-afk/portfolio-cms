@@ -1,4 +1,4 @@
-import mongoose from 'mongoose'
+﻿import mongoose from 'mongoose'
 
 const projectSchema = new mongoose.Schema(
   {
@@ -6,7 +6,7 @@ const projectSchema = new mongoose.Schema(
     description: { type: String, required: true },
     techStack: [String],
     category: String,
-    image: String,
+    image: String, challenges: String, screenshots: [String],
     liveUrl: String,
     githubUrl: String,
     published: { type: Boolean, default: false },

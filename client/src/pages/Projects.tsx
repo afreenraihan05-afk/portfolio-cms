@@ -8,7 +8,7 @@ type Project = {
   description: string
   techStack: string[]
   liveUrl?: string
-  githubUrl?: string
+  githubUrl?: string; image?: string
 }
 
 export default function Projects() {
@@ -58,7 +58,7 @@ export default function Projects() {
           {shown.map((p) => (
             <article key={p._id} className="bg-white rounded-xl shadow-md overflow-hidden hover:-translate-y-1 hover:shadow-xl transition">
               <div className="h-2 bg-gradient-to-r from-cyan-400 via-indigo-500 to-fuchsia-500" />
-              <div className="p-6">
+              {p.image && <img src={p.image} alt={p.title} loading="lazy" className="w-full h-48 object-cover" />}<div className="p-6">
                 <h3 className="text-xl font-semibold"><Link to={`/projects/${p._id}`} className="hover:text-indigo-600">{p.title}</Link></h3>
                 <p className="mt-2 text-slate-600">{p.description}</p>
                 <div className="mt-4 flex flex-wrap gap-2">

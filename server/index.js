@@ -1,4 +1,4 @@
-import express from 'express'
+﻿import express from 'express'
 import mongoose from 'mongoose'
 import cors from 'cors'
 import helmet from 'helmet'
@@ -17,7 +17,7 @@ app.set('trust proxy', 1)
 
 app.use(helmet())
 app.use(cors({ origin: process.env.CLIENT_URL || true }))
-app.use(express.json())
+app.use(express.json({ limit: '4mb' }))
 
 // Serverless: DB connection cache karo, har request par dobara na jodo
 let connection = null

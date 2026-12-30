@@ -10,7 +10,7 @@ const projectSchema = z.object({
   description: z.string().min(1),
   techStack: z.array(z.string()).optional(),
   category: z.string().optional(),
-  image: z.string().optional(),
+  image: z.string().optional(), challenges: z.string().optional(), screenshots: z.array(z.string()).max(3).optional(),
   liveUrl: z.string().optional(),
   githubUrl: z.string().optional(),
   published: z.boolean().optional(),
@@ -21,7 +21,7 @@ router.get('/', async (req, res) => {
   const filter = { published: true }
   if (req.query.category) filter.category = String(req.query.category)
   if (req.query.tech) filter.techStack = String(req.query.tech)
-  res.json(await Project.find(filter).sort({ createdAt: -1 }))
+  res.json(await Project.find(filter).select('-screenshots').sort({ createdAt: -1 }))
 })
 
 // ADMIN: sab projects
